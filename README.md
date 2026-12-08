@@ -16,6 +16,10 @@ python part_a_clean.py
 
 # 4. Run tests
 pytest
+
+### A-1. Top Three Audit Findings That Would Distort a Churn Model
+
+Three audit findings in `outputs/audit_report.csv` would severely distort a churn model if left uncleaned: inconsistent `contract` labels, missing or out-of-range `tenure_months`, and missing or non-positive `monthly_charges_inr`. First, 1,136 raw records have non-standard or misspelled `contract` values (including 146 `"Mnth-to-month"` typos and casing/spacing variants), which would split one of the strongest churn predictors into fragmented categories and dilute its learned weight. Second, `tenure_months` contains 90 missing values and 6 out-of-range values (3 below 1 and 3 above 72), which would bias feature scaling and skew lifecycle-risk splits. Third, `monthly_charges_inr` has 60 missing values and 8 non-positive values (`<= 0`), which would corrupt price-sensitivity signals and distort downstream billing features.
 ## Trade-off Ledger
 
 | ID | Alternatives compared | Measured numbers and file | Choice | What it costs |

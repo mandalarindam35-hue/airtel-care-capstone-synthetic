@@ -55,6 +55,7 @@ def fetch_all(api, per_page=50, sleep=time.sleep, headers=None):
             break
         if not batch:
             break
+        stats["pages_with_date"] += 1
         raw_rows.extend(batch)
         stats["raw_rows_fetched"] += len(batch)
         page += 1
@@ -82,6 +83,10 @@ def fetch_all(api, per_page=50, sleep=time.sleep, headers=None):
         except RuntimeError as e:
             if "401" in str(e):
                 auth_status = 401
+            else:
+                raise
+        if auth_status != 401:
+            raise RuntimeError("EXpected authentication failure with status 401")
         stats["auth_failure_status"] = auth_status
         stats["auth_failure_retried"] = bad_api.calls > 1
 

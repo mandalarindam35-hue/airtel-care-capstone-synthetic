@@ -53,11 +53,8 @@ def audit_subscribers(raw_df: pd.DataFrame, valid_plans: set[str]) -> pd.DataFra
     return pd.DataFrame(checks, columns=["check", "value"])
 
 import hashlib
-import os
 import re
 import numpy as np
-
-MISSING_TOKENS = {"", "NA", "null", "None"}
 
 SUBSCRIBER_OUT_COLS = [
     "subscriber_id", "name", "phone", "city", "plan_id", "contract",

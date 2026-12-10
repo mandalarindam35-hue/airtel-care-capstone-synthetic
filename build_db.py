@@ -48,7 +48,7 @@ def load_data(con):
     for tbl in tables:
         n = con.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
         counts.append({"table": tbl, "rows": n})
-    pd.DataFrame(counts).to_csv("outputs/db_counts.csv, index=False")
+    pd.DataFrame(counts).to_csv("outputs/db_counts.csv", index=False)
 
 def run_constraint_tests(con):
     """Run 5 intentional IntegrityError tests + 1 default-value test, rolling back"""

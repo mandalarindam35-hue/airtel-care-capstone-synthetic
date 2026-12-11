@@ -206,7 +206,6 @@ def task4_intervals_and_error_rates(closed):
     ci_df = pd.DataFrame(ci_rows)
     ci_df.to_csv("outputs/confidence_intervals.csv", index=False)
 
-    # Simulated Type I error & power (2,000 studies per scenario, fresh rng(11))
     base_vals = closed["resolution_hours"].to_numpy()
     base_mean = float(base_vals.mean())
     scenarios = [(24, 40), (28, 40), (24, 160), (28, 160)]

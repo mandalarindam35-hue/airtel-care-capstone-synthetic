@@ -41,11 +41,13 @@ From `outputs/sql_q05_set_operations.csv`, `UNION ALL` returned **1,501** rows w
 
 ### C-1. Hypothesis Tests (T1–T5)
 
-* **T1 (One-sample t-test, $t = 7.30$, $df = 3491$, $p < 0.001$, `reject_H0`):** $H_0$: mean closed-ticket resolution time is 24 hours; $H_1$: mean resolution time is not 24 hours. A one-sample t-test is used because we compare a single sample mean (26.07h) against a fixed benchmark (24h). **Manager takeaway:** Tickets are averaging 26.07 hours—significantly slower than our 24-hour promise.
-* **T2 (Two-sample t-test, $t = -1.34$, $df = 3490$, $p \in (0.10, 0.30)$, `fail_to_reject_H0`):** $H_0$: weekday and weekend tickets have equal mean resolution time; $H_1$: their means differ. An independent two-sample t-test is used because weekday and weekend tickets are two separate, unpaired groups. **Manager takeaway:** There is no reliable evidence that weekend resolution times are slower or faster than weekday times.
-* **T3 (Paired t-test, $t = 4.82$, $df = 29$, $p < 0.001$, `reject_H0`):** $H_0$: mean difference (`hours_before - hours_after`) is 0; $H_1$: mean difference is not 0. A paired t-test is used because the same 30 agents are measured twice (before and after training), removing agent-to-agent baseline noise. **Manager takeaway:** The new care-playbook training genuinely reduced agent resolution times.
-* **T4 (One-way ANOVA, $F = 12.38$, $df = 3$, $p < 10^{-6}$, `reject_H0`):** $H_0$: all four metro cities (Bengaluru, Delhi, Hyderabad, Mumbai) have equal mean resolution time; $H_1$: at least one city mean differs. One-way ANOVA is used instead of multiple t-tests because we compare more than two groups at once without inflating false positives. **Manager takeaway:** Resolution speed differs significantly across metro cities—Hyderabad is notably slower (95% CI 28.19–32.06h) than Bengaluru (22.35–24.74h).
-* **T5 (Chi-square test of independence, $\chi^2 = 42.39$, $df = 6$, $p < 10^{-5}$, `reject_H0`):** $H_0$: support channel mix (app, call, store) is independent of city; $H_1$: channel mix depends on city. A chi-square test is used because both city and channel are categorical variables summarized in a contingency count table, not numeric means. **Manager takeaway:** Customers in different metro cities prefer different support channels, so staffing should be tailored per city rather than split uniformly.
+### C-1. Hypothesis Tests (T1-T5)
+
+* **T1 (One-sample t-test, t = 7.30, df = 3491, p < 0.001, `reject_H0`):** H0 states that the true mean resolution time is 24 hours. We reject H0 because the observed mean (26.07h) is significantly above the 24-hour SLA promise.
+* **T2 (Two-sample t-test, t = -1.34, df = 3490, p between 0.10 and 0.30, `fail_to_reject_H0`):** H0 states that weekday and weekend tickets have the same mean resolution time. We fail to reject H0—there is no reliable evidence of a weekend slowdown.
+* **T3 (Paired t-test, t = 4.82, df = 29, p < 0.001, `reject_H0`):** H0 states that the mean before-minus-after difference across the 30 agents is 0. We reject H0—the care-playbook training genuinely reduced resolution times.
+* **T4 (One-way ANOVA, F = 12.38, df = 3, p < 1e-6, `reject_H0`):** H0 states that all four metro cities share the same mean resolution time. We reject H0—resolution speed differs significantly by city (Hyderabad is slowest; Bengaluru is fastest).
+* **T5 (Chi-square test of independence, chi-square = 42.39, df = 6, p < 1e-5, `reject_H0`):** H0 states that support channel mix (app, call, store) is independent of city. We reject H0—channel preferences vary significantly across metro cities.
 
 ### C-2. Trade-off: Sample Size, Type I Error, and Statistical Power
 

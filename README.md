@@ -53,19 +53,11 @@ From `outputs/sql_q05_set_operations.csv`, `UNION ALL` returned **1,501** rows w
 * T4 (One-way ANOVA, F = 12.38, df = 3, p < 1e-6, `reject_H0`): H0 states that all four metro cities share the same mean resolution time. We reject H0—resolution speed differs significantly by city (Hyderabad is slowest; Bengaluru is fastest).
 * T5 (Chi-square test of independence, chi-square = 42.39, df = 6, p < 1e-5, `reject_H0`): H0 states that support channel mix (app, call, store) is independent of city. We reject H0—channel preferences vary significantly across metro cities.
 
-### C-2. Trade-off: Sample Size, Type I Error, and Statistical Power
-
-From `outputs/error_rates.csv`, when the true mean is 24 hours (H_0 true), the measured Type I error rate is 0.0685 at n = 40 and 0.0555 at n = 160 (both close to \alpha = 0.05). When the true mean is 28 hours (H_1 true), statistical power (1 - \text{Type II error}) jumps from 0.2600 at n = 40 to 0.8915 at n = 160. I would choose n = 160 for an SLA audit: moving from 40 to 160 tickets costs 120 extra tickets to review per study, but avoids missing a real 4-hour SLA slip roughly 74% of the time.
-
 ### C-3. Chart Contract Summary
 
 * `chart_city_bar`: Audience: Regional operations leads. Message: Hyderabad averages ~30.1h per ticket compared to Bengaluru's ~23.5h, showing where city-level bottlenecks sit. Why a bar chart: A zero-anchored vertical bar chart makes direct magnitude comparisons across four discrete cities immediate and unbiased.
 * `chart_resolution_hist`: Audience: Care-desk analysts and QA leads. Message: Closed ticket resolution times are strongly right-skewed (median 21.9h vs mean 26.1h), meaning a long tail of slow tickets pulls the average above 24h. Why a histogram: A histogram reveals skewness, spread, and tail outliers that a single average hides.
 * `chart_corr_heatmap`: Audience: Data scientists preparing Part D's churn model. Message: Numeric features show clear directional links with `churned` (e.g., `usage_change_pct` negative, `tickets_90d` and `monthly_charges_inr` positive). Why a heatmap: A color-coded correlation matrix lets you scan all pairwise feature relationships and spot collinearity in one view.
-
-### C-4. Trade-off: Outlier Rule for Manual Ticket Review
-
-From `outputs/outliers.csv`, the four rules flag: `IQR × 1.0` (254 tickets), `IQR × 1.5` (160 tickets), `z-score > 3` (64 tickets), and `IQR × 3.0` (34 tickets). I would use `IQR × 1.5` (160 tickets) for manual review because resolution times are right-skewed (`skew = 2.06`), making a median/quartile-based fence more robust than a z-score. A looser rule (`IQR × 1.0`) would add 94 extra tickets (254 total) of mostly normal tail variation to reviewers' queues, while a stricter rule (`IQR × 3.0` or `z-score > 3`) would cut workload to 34–64 tickets but miss 96–126 genuinely slow tickets that could signal systemic escalations.
 
 ### D-1. Target Leakage
 

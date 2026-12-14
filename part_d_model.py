@@ -354,6 +354,13 @@ def main():
     thr_df, chosen = task5_thresholds(lr_pipe, X_test, y_test)
 
     coef_df, scores_df, summary = task6_coefficients_and_scores(df, X, y, lr_pipe, chosen)
+    calls = thr_df["tp"] + thr_df["fp"]
+    double_net = thr_df["tp"] * 0.35 * 4800 - calls * 1000
+    winner = double_net.idxmax()
+    gap = chosen["net_value_inr"] - chosen["net_value_at_f1_optimal_inr"]
+    print(f"F1 choice costs INR {gap:,.0f}")
+    print(f"At INR 1,000 per call, T = {thr_df.loc[winner, 'threshold']:.2f}")
+    print(f"Best expected net value = INR {double_net.loc[winner]:,.0f}")
 
     print("=== Split & Baseline ===")
     print(json.dumps(split_baseline, indent=2))
